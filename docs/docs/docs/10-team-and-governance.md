@@ -1,9 +1,9 @@
 # تیم و شیوه همکاری | Team and Collaboration
 
 ## Team / اعضای گروه
+- **مائده محمدی / Maedeh Mohammadi** — proposed: requirements, test coordination, user guide, feature contribution
 - **امیرعباس قدیمی / Amirabbas Ghadimi** — proposed: technical lead, architecture, data model, integration
 - **شایان بشارتی / Shayan Basharati** — proposed: UI, templates, dashboard workflows
-- **مائده محمدی / Maedeh Mohammadi** — proposed: requirements, test coordination, user guide, feature contribution
 
 Roles are provisional and should be agreed by all members. Every member should contribute commits and be able to explain the system.
 
