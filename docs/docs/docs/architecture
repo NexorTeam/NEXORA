@@ -1,0 +1,236 @@
+01 – Logical View | نمای منطقی سیستم
+
+Project: NEXORA – Smart Gym Management System
+Document Type: Software Architecture – 4+1 View Model
+View: Logical View
+Version: 1.0
+Status: Proposed – Pending Team and Instructor Review
+
+---
+
+1. Introduction | مقدمه
+
+فارسی
+
+نمای منطقی (Logical View) یکی از چهار نمای اصلی در مدل معماری 4+1 است. این نما ساختار مفهومی و ایستای سیستم NEXORA را توصیف می‌کند و مشخص می‌سازد که اجزای اصلی سیستم چه مسئولیت‌هایی دارند و چگونه با یکدیگر ارتباط برقرار می‌کنند.
+
+هدف این نما، شناسایی موجودیت‌های اصلی، کلاس‌های مفهومی، مسئولیت‌ها و روابط میان آن‌هاست تا ساختار عملکردی سامانه مدیریت هوشمند باشگاه به‌صورت منظم و قابل درک مشخص شود.
+
+English
+
+The Logical View is one of the four main views in the 4+1 architectural model. It describes the conceptual and static structure of the NEXORA system, identifying its main entities, responsibilities, and relationships.
+
+Its purpose is to define the core domain concepts and their collaborations in order to provide a clear understanding of the system's functional structure.
+
+---
+
+2. Purpose | اهداف
+
+اهداف اصلی نمای منطقی عبارت‌اند از:
+
+- شناسایی موجودیت‌ها و مفاهیم اصلی سیستم.
+- تعریف مسئولیت هر موجودیت.
+- مشخص‌کردن ارتباط میان اعضا، مربیان و مدیران باشگاه.
+- مدل‌سازی برنامه‌های تمرینی و تغذیه.
+- تعریف ساختار مفهومی اشتراک‌ها و پرداخت‌ها.
+- فراهم‌کردن مبنایی برای طراحی Class Diagram و ERD.
+
+The main objectives are:
+
+- Identify the system's core entities and domain concepts.
+- Define the responsibilities of each entity.
+- Establish relationships between athletes, trainers, and gym managers.
+- Model workout and nutrition plans.
+- Define the conceptual structure of memberships and payments.
+- Provide a foundation for the Class Diagram and ERD.
+
+---
+
+3. Main Actors and Roles | نقش‌های اصلی
+
+NEXORA defines three primary user roles.
+
+3.1 Gym Manager | مدیر باشگاه
+
+Responsibilities:
+
+- Manage gym information and facilities.
+- Manage athlete and trainer profiles.
+- Manage memberships.
+- Monitor payment records.
+- Access management reports.
+
+3.2 Trainer | مربی
+
+Responsibilities:
+
+- Manage assigned athletes.
+- Create and manage workout plans.
+- Create and manage nutrition plans.
+- Monitor athlete training progress.
+
+3.3 Athlete | ورزشکار
+
+Responsibilities:
+
+- Manage personal profile information.
+- View assigned workout plans.
+- View nutrition plans.
+- View membership and payment status.
+- Review workout history.
+
+---
+
+4. Core Domain Entities | موجودیت‌های اصلی
+
+The following entities represent the proposed logical structure of NEXORA.
+
+Entity| Description
+User| Represents an authenticated system user and their role.
+Gym| Represents a gym and its information.
+Athlete| Represents a gym member and their profile.
+Trainer| Represents a fitness trainer and their profile.
+WorkoutPlan| Represents a training program assigned to an athlete.
+Exercise| Represents an exercise included in a workout plan.
+NutritionPlan| Represents a nutrition program for an athlete.
+Membership| Represents an athlete's gym subscription.
+Payment| Represents a payment transaction or payment record.
+WorkoutRecord| Represents an athlete's workout history.
+Facility| Represents gym facilities and available equipment.
+Report| Represents management and operational reports.
+
+---
+
+5. Entity Responsibilities | مسئولیت موجودیت‌ها
+
+5.1 User
+
+Responsible for common user information and authentication-related identity.
+
+5.2 Gym
+
+Responsible for storing gym information and representing the gym organization.
+
+5.3 Athlete
+
+Responsible for athlete-specific profile information and membership-related associations.
+
+5.4 Trainer
+
+Responsible for trainer-specific information and relationships with assigned athletes.
+
+5.5 WorkoutPlan
+
+Responsible for defining workout programs, including exercises, sets, repetitions, and weights.
+
+5.6 Exercise
+
+Represents an individual training movement that can be included in workout plans.
+
+5.7 NutritionPlan
+
+Responsible for defining nutrition-related plans assigned to athletes.
+
+5.8 Membership
+
+Responsible for representing membership information and its status.
+
+5.9 Payment
+Responsible for recording payment information and its relationship with memberships.
+
+5.10 WorkoutRecord
+
+Responsible for maintaining the history of athlete training activities.
+
+5.11 Facility
+
+Responsible for representing the facilities and equipment available at a gym.
+
+5.12 Report
+
+Responsible for presenting summarized management information, such as membership and payment reports.
+
+---
+
+6. Logical Relationships | روابط منطقی
+
+The following relationships represent the proposed domain model.
+
+Relationship| Description
+Gym – Athlete| A gym manages its registered athletes.
+Gym – Trainer| A gym manages its trainers.
+Gym – Facility| A gym can provide multiple facilities.
+User – Athlete| An athlete has a corresponding user identity.
+User – Trainer| A trainer has a corresponding user identity.
+User – Gym Manager| A gym manager has a corresponding user identity.
+Trainer – WorkoutPlan| A trainer creates and manages workout plans.
+Athlete – WorkoutPlan| An athlete can receive assigned workout plans.
+WorkoutPlan – Exercise| A workout plan contains multiple exercises.
+Trainer – NutritionPlan| A trainer can create nutrition plans.
+Athlete – NutritionPlan| An athlete can receive nutrition plans.
+Athlete – Membership| An athlete can have membership records.
+Membership – Payment| Payments are associated with memberships.
+Athlete – WorkoutRecord| An athlete can have multiple workout records.
+Gym Manager – Report| A gym manager accesses management reports.
+
+Note: These relationships are conceptual and must be validated during detailed system modeling. Exact cardinalities, constraints, and database structures will be specified in the Class Diagram and ERD.
+
+---
+
+7. Logical View Responsibilities | مسئولیت‌های این نما
+
+The Logical View focuses on:
+
+- Domain entities and their responsibilities.
+- Relationships and associations between entities.
+- Functional decomposition.
+- Object-oriented modeling.
+- Conceptual structure of the system.
+
+The following concerns are outside the scope of this view:
+
+- Hardware and deployment configurations.
+- Operating system and server specifications.
+- Source code packaging and folder organization.
+- Runtime scheduling and process synchronization.
+
+---
+
+8. Architectural Considerations | ملاحظات معماری
+
+The proposed logical structure should support:
+
+1. Role-based access for Gym Managers, Trainers, and Athletes.
+2. Separation of user identity from role-specific profile information.
+3. Management of workout and nutrition plans.
+4. Tracking of memberships and payment records.
+5. Recording athlete training history.
+6. Expansion of gym management functionality in future versions.
+
+These considerations describe the intended design direction and are subject to team and instructor review.
+
+---
+
+9. Related Architecture Artifacts | مستندات مرتبط
+
+This document is related to the following architecture artifacts:
+
+Artifact| Purpose
+Class Diagram| Represents classes, attributes, operations, and relationships.
+ERD| Represents the conceptual database entities and relationships.
+Process View| Describes runtime processes and interactions.
+Development View| Describes software modules and implementation structure.
+Physical View| Describes deployment infrastructure.
+Use Case View| Describes scenarios and interactions that connect the architecture views.
+
+---
+
+10. References | منابع
+
+- Instructor-provided reference: 4+1 Architectural View Model.
+- NEXORA Project README.
+- NEXORA Project Requirements and planned features.
+
+Document Status: Proposed – Pending Team and Instructor Review.
+
+Project: NEXORA – Smart Gym Management System
